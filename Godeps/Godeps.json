@@ -25,6 +25,10 @@
 			"Rev": "dc751ce5f266d83c26fae5c0a9093973b29cb61d"
 		},
 		{
+			"ImportPath": "github.com/pivotalservices/cfbackup",
+			"Rev": "fce0323e205beb463e0677387cf2a662a4eed281"
+		},
+		{
 			"ImportPath": "github.com/xchapter7x/goutil",
 			"Rev": "8d64b420bd483df51ba5ee0acb689e8341be18d9"
 		},
