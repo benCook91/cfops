@@ -1,13 +1,12 @@
-package plugin
+package cfopsplugin
 
 import (
 	"fmt"
-	"os"
+
+	"github.com/hashicorp/go-plugin"
 )
 
 const (
-	//PluginPort - default plugin port
-	PluginPort = int(1984)
 	//PluginMeta - default plugin arg to show meta data
 	PluginMeta = "plugin-meta"
 
@@ -19,9 +18,15 @@ const (
 	PluginActivityExecute = "execute"
 )
 
+var handshakeConfig = plugin.HandshakeConfig{
+	ProtocolVersion:  1,
+	MagicCookieKey:   "BASIC_PLUGIN",
+	MagicCookieValue: "hello",
+}
+
+var pluginMap = make(map[string]plugin.Plugin)
+
 var (
 	//UIOutput - a function to control UIOutput
 	UIOutput = fmt.Print
-	//PluginArgs - cli args given to the plugin
-	PluginArgs = os.Args
 )

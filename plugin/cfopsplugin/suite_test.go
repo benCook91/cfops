@@ -1,4 +1,4 @@
-package plugin_test
+package cfopsplugin_test
 
 import (
 	. "github.com/onsi/ginkgo"

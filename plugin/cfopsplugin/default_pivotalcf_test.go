@@ -1,10 +1,10 @@
-package plugin_test
+package cfopsplugin_test
 
 import (
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
 	"github.com/pivotalservices/cfbackup"
-	. "github.com/pivotalservices/cfops/plugin"
+	. "github.com/pivotalservices/cfops/plugin/cfopsplugin"
 )
 
 var _ = Describe("DefaultPivotalCF initialized with valid installationSettings", func() {
@@ -12,7 +12,7 @@ var _ = Describe("DefaultPivotalCF initialized with valid installationSettings",
 	var pivotalCF PivotalCF
 	BeforeEach(func() {
 		configParser = cfbackup.NewConfigurationParser("./fixtures/installation-settings-1-6-default.json")
-		pivotalCF = DefaultPivotalCF(configParser)
+		pivotalCF = NewPivotalCF(configParser)
 	})
 	Context("when GetCredentials is called", func() {
 		It("then it should return a list of my systems credentials", func() {
