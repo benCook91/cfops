@@ -1,14 +1,15 @@
-package plugin_test
+package cfopsplugin_test
 
 import (
 	"io/ioutil"
 	"net/http"
+	"runtime"
 	"strings"
 
 	. "github.com/onsi/ginkgo"
 	. "github.com/onsi/gomega"
 	"github.com/onsi/gomega/ghttp"
-	. "github.com/pivotalservices/cfops/plugin"
+	. "github.com/pivotalservices/cfops/plugin/cfopsplugin"
 	"github.com/pivotalservices/cfops/tileregistry"
 )
 
@@ -35,8 +36,8 @@ var _ = Describe("given a plugin tile builder", func() {
 			)
 
 			pluginTileBuilder = new(PluginTileBuilder)
-			pluginTileBuilder.FilePath = "test"
-			pluginTileBuilder.Meta = Meta{Name: "fakemeta"}
+			pluginTileBuilder.FilePath = "../load/fixture_plugins/" + runtime.GOOS + "/sample"
+			pluginTileBuilder.Meta = Meta{Name: "backuprestore"}
 			pluginTile, err = pluginTileBuilder.New(tileregistry.TileSpec{
 				OpsManagerHost:   strings.Replace(server.URL(), "https://", "", 1),
 				AdminUser:        fakeUser,
@@ -52,7 +53,7 @@ var _ = Describe("given a plugin tile builder", func() {
 		})
 		It("should return a plugin tile object", func() {
 			Ω(err).ShouldNot(HaveOccurred())
-			Ω(pluginTile).Should(BeAssignableToTypeOf(new(PluginTile)))
+			Ω(pluginTile).Should(BeAssignableToTypeOf(new(BackupRestoreRPC)))
 		})
 	})
 })

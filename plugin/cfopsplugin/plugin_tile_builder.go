@@ -1,4 +1,4 @@
-package plugin
+package cfopsplugin
 
 import (
 	"io"
@@ -16,14 +16,13 @@ func (s *PluginTileBuilder) New(tileSpec tileregistry.TileSpec) (tile tileregist
 	opsManager, err = opsmanager.NewOpsManager(tileSpec.OpsManagerHost, tileSpec.AdminUser, tileSpec.AdminPass, tileSpec.OpsManagerUser, tileSpec.OpsManagerPass, tileSpec.ArchiveDirectory)
 
 	if settingsReader, err = opsManager.GetInstallationSettings(); err == nil {
-		lo.G.Debug("we have some settings", settingsReader)
+		var brPlugin BackupRestorer
 		installationSettings := cfbackup.NewConfigurationParserFromReader(settingsReader)
-		pcf := DefaultPivotalCF(installationSettings)
-		tile = &PluginTile{
-			PivotalCF: pcf,
-			Meta:      s.Meta,
-			FilePath:  s.FilePath,
-		}
+		pcf := NewPivotalCF(installationSettings)
+		lo.G.Debug("", s.Meta.Name, s.FilePath, pcf)
+		brPlugin, _ = Call(s.Meta.Name, s.FilePath)
+		brPlugin.Setup(pcf)
+		tile = brPlugin
 	}
 	return
 }

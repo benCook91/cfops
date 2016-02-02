@@ -1,16 +1,9 @@
-package plugin
+package cfopsplugin
 
 import "github.com/pivotalservices/cfbackup"
 
-func (s *defaultPivotalCF) SetActivity(activity string) {
-	s.activity = activity
-}
-
-func (s *defaultPivotalCF) GetActivity() string {
-	return s.activity
-}
-
-func (s *defaultPivotalCF) GetProducts() (products map[string]cfbackup.Products) {
+//GetProducts - gets a products object from the given pivotalcf
+func (s *DefaultPivotalCF) GetProducts() (products map[string]cfbackup.Products) {
 	products = make(map[string]cfbackup.Products)
 
 	for _, product := range s.installationSettings.GetProducts() {
@@ -19,7 +12,8 @@ func (s *defaultPivotalCF) GetProducts() (products map[string]cfbackup.Products)
 	return
 }
 
-func (s *defaultPivotalCF) GetCredentials() (creds map[string]map[string][]cfbackup.Properties) {
+//GetCredentials - gets a credentials object from the given pivotalcf
+func (s *DefaultPivotalCF) GetCredentials() (creds map[string]map[string][]cfbackup.Properties) {
 	creds = make(map[string]map[string][]cfbackup.Properties)
 
 	for _, product := range s.installationSettings.GetProducts() {
@@ -32,10 +26,10 @@ func (s *defaultPivotalCF) GetCredentials() (creds map[string]map[string][]cfbac
 	return
 }
 
-//DefaultPivotalCF - creates the default pivotacf
-var DefaultPivotalCF = func(installationSettings *cfbackup.ConfigurationParser) PivotalCF {
+//NewPivotalCF - creates the default pivotacf
+var NewPivotalCF = func(installationSettings *cfbackup.ConfigurationParser) PivotalCF {
 
-	return &defaultPivotalCF{
+	return &DefaultPivotalCF{
 		installationSettings: installationSettings,
 	}
 }

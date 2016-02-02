@@ -1,4 +1,4 @@
-package plugin
+package cfopsplugin
 
 //Backup - backup method for plugin tile wrapper
 func (s *PluginTile) Backup() (err error) {
